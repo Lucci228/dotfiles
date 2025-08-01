@@ -1,0 +1,8 @@
+{
+  "bar.customModules.storage.paths": [
+    "/"
+  ],
+  "theme.font.name": "Sans",
+  "theme.font.style": "italic",
+  "theme.font.label": "Sans Italic"
+}

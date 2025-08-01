@@ -1,0 +1,178 @@
+@import "/home/Lucci/.cache/wal/colors.scss";
+
+/** Colors ********************************************/
+
+$background: $background;
+$background-alt: $color0;
+$background-alt-light: #2a2b36;
+$foreground: $foreground;
+$accent: $color15;
+
+$red: $color1;
+$blue: $color4;
+$green: $color10;
+$yellow: $color3;
+
+/** Global *******************************************/
+
+* {
+	all: unset;
+	font-family: overpass, "feather";
+}
+
+graph {
+	color: $foreground;
+}
+
+tooltip {
+	background-color: $background-alt;
+	color: $foreground;
+	border-radius: 6px;
+}
+
+button {
+	background-color: $background;
+	color: $foreground;
+	transition: 0.15s;
+	border-radius: 6px;
+	padding: 8px 10px;
+	margin: 2 6;
+	font-size: 13px;
+
+	&:hover {
+		background-color: $background-alt-light;
+	}
+}
+
+circular-progress {
+	color: $blue;
+	background-color: $background-alt-light;
+}
+
+.icon {
+	font-family: "feather";
+	font-size: 18px;
+}
+
+/** Generic window ***********************************/
+
+.genwin {
+	background-color: $background;
+	color: $foreground;
+	margin: 6px;
+	padding: 12px 15px;
+	border-radius: 6px;
+	font-size: 13;
+	
+	box-shadow: inset 0 0px 2px rgba($foreground, 0.08);
+}
+
+
+/** Container widget *********************************/
+
+.container {
+	background-color: $background-alt;
+	padding: 8px;
+	color: $foreground;
+}
+
+/** Graph **********************************************/
+
+.cpugraph, .memgraph {
+	graph {
+		margin-top: 10px;
+	}
+}
+
+.cpugraph graph {
+	color: $yellow;
+}
+
+.memgraph graph {
+	color: $green;
+}
+
+
+/** Storage ********************************************/
+
+.disk-storage {
+	padding: 25px;
+
+	circular-progress {
+		background-color: $background-alt-light;
+	}
+
+	circular-progress label {
+		font-size: 28px;
+		color: $foreground;
+	}
+}
+
+/** Power Menu Styling **************************/
+
+.powermenu {
+	.header {
+		padding: 8px;
+		border-bottom: 1px solid $background-alt-light;
+		margin-bottom: 8px;
+		
+		.icon {
+			font-size: 20px;
+			color: $accent;
+		}
+		
+		.title {
+			font-size: 14px;
+			font-weight: bold;
+		}
+	}
+	
+	.power-buttons {
+		padding: 4px;
+		
+		.power-btn {
+			background-color: transparent;
+			border: none;
+			padding: 8px;
+			font-size: 20px;
+			transition: color 0.2s ease;
+			&.shutdown { color: $red; &:hover { color: lighten($red, 20%); } }	
+			&.reboot { color: $yellow; &:hover { color: lighten($yellow, 20%); } }
+			&.logout { color: $blue; &:hover { color: lighten($blue, 20%); } }
+			&.lock { color: $green; &:hover { color: lighten($green, 20%); } }
+		}
+	}
+}
+
+/** End Power Menu Styling *********************/
+
+/** Sysstat Widget Styling ***********************/
+
+.genwin {
+  background-color: $background-alt;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid $background-alt-light;
+}
+
+.cpugraph {
+  border-left: 3px solid $red;
+}
+
+.memgraph {
+  border-left: 3px solid $blue;
+}
+
+.container {
+  background-color: $background;
+  border-radius: 12px;
+  padding: 6px;
+  color: $foreground;
+}
+
+.graph {
+  color: $accent;
+}
+
+/** End Sysstat Styling *************************/

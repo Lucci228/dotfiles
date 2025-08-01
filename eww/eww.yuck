@@ -1,0 +1,8 @@
+;; **** Variables ******************************************
+(include "sysstat/variables.yuck")
+
+;; System stat
+(include "sysstat/sysstat.yuck")
+
+;; Music widget
+(include "music-widget/eww.yuck")

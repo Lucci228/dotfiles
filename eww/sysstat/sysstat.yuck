@@ -1,0 +1,51 @@
+;; **** Structures *****************************************
+
+(include "sysstat/struct/resourcegraph.yuck")
+
+;; **** Widgets ********************************************
+
+(include "sysstat/diskspace.yuck")
+
+;; *********************************************************
+
+
+;; **** Sys stat ********************************************
+
+(defwidget sysstat []
+		(box :class "container"
+			 :orientation "v"
+			 :space-evenly false
+
+			(box :orientation "h"
+				 :space-evenly "false"
+				(box 	:orientation "v"
+						:space-evenly "false"
+		        	(resourcegraph	:title "CPU"
+		        					:description "${CPU}%"
+		        					:perc CPU
+		        					:classes "cpugraph"
+		        	)
+		        	(resourcegraph	:title "Memory"
+		        					:description "${MEM_VALUE} (${MEM}%)"
+		        					:perc MEM
+		        					:classes "memgraph"
+		        	)
+		        )
+		        (diskspace)
+			)
+		)
+)
+
+;; **** Sidebar Window ************************************
+
+(defwindow sysstat 	:stacking "fg"
+				  	:focusable false
+				  	:screen 1
+					:monitor 0
+	    		  	:geometry (geometry	:x 0
+	    								:y 0
+	    								:anchor "top right")
+					(sysstat)
+)
+
+;; *********************************************************

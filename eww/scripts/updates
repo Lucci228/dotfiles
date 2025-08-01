@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Check if PC is online (faster method)
+ping -c 1 -W 1 8.8.8.8 >/dev/null 2>&1
+
+if [ $? -eq 0 ]; then
+	cnt=$(checkupdates 2>/dev/null | wc -l)
+    if [ $cnt -gt 9 ]; then
+    	echo "9+"
+    else
+    	echo $cnt
+    fi
+else
+	echo "?"
+fi
