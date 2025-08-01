@@ -1,0 +1,13 @@
+[color]
+gradient = 1
+gradient_count = 24
+
+# Load colors from wal
+foreground = default
+background = default
+
+# These lines will be overridden by the script below
+gradient_color_1 = '#932836'
+gradient_color_2 = '#F65763'
+gradient_color_3 = '#ab5a63'
+gradient_color_4 = '#5E97CB'
